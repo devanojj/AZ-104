@@ -861,13 +861,6 @@ New-AzPrivateEndpoint -ResourceGroupName rg1 -Name pe-acct1 -Location westeurope
 New-AzBastion -ResourceGroupName rg1 -Name bas1 -PublicIpAddressRgName rg1 -PublicIpAddressName pip-bastion -VirtualNetworkRgName rg1 -VirtualNetworkName vnet1 -Sku Standard
 ```
 
-||Service endpoint|Private endpoint|
-|---|---|---|
-|IP used|service **public** IP (optimised route)|**private IP** in your subnet|
-|On-prem access|❌|✅ (via VPN/ER)|
-|Granularity|whole service type (per region)|**one specific resource**|
-|DNS change|none|`privatelink.*` zone needed|
-|Cost|free|charged|
 
 **Private endpoint `--group-id`:** `blob` · `file` · `queue` · `table` · `dfs` · `web` (static site) · `sqlServer` · `vault` · `registry`
 
