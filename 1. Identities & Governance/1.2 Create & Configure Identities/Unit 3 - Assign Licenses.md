@@ -2,11 +2,7 @@
 **Microsoft Entra admin center**
 - **Identity** → **Users** → **All users**
 - **+ New user** → **Create new user**
-- Enter:
-  - User Principal Name (UPN)
-  - Name
-  - Password
-- **Create**
+- Enter: User Principal Name (UPN), Name, Password ->  **Create**
 
 ---
 ## Create a Security Group
@@ -14,10 +10,7 @@
 - **+ New group**
 - **Group type:** Security
 - **Membership type:** Assigned
-- Add:
-  - **Owner**
-  - **Members**
-- **Create**
+- Add: **Owner** **Members** -> **Create**
 
 ---
 ## Assign a License to a Group

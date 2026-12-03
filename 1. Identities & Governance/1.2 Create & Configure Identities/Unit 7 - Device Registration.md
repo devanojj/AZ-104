@@ -1,43 +1,33 @@
 ### Microsoft Entra Registered
 > **Best for:** Bring Your Own Device (BYOD) / Personal devices
 
-### Key Features
+**Key Features**
 - Personal device registered with Microsoft Entra ID
 - User signs in with **local account** (not work account)
 - Work account added for access to company resources
 - Supports **Conditional Access**
 - Can be managed with **Microsoft Intune (MDM)**
 
-### Device Ownership
+**Device Ownership**
 - User-owned (or organisation-owned)
 
-### Management
-- Microsoft Intune (MDM)
-- Mobile Application Management (MAM)
+**Management**
+- Microsoft Intune (MDM) - manages the entire device.
+- Mobile Application Management (MAM) - manages only the applications and company data.
 
-### Examples
-- Home PC accessing Microsoft 365
-- Personal Android/iPhone
-- Personal Mac
-
-### Remember
-- **Local sign-in + Work account attached**
-- Ideal for **BYOD**
+*Examples* Home PC accessing Microsoft 365, Personal Android/iPhone, Personal Mac
 
 ---
 
 ## Microsoft Entra Joined
 
-> **Best for:** Cloud-first / Cloud-only organizations
+> **Best for:** Cloud-first / Cloud-only organisations
 
 ### Key Features
 - Device joined directly to Microsoft Entra ID
 - User signs in using **organizational account**
 - SSO to **cloud and on-premises resources**
-- Supports:
-  - Conditional Access
-  - Windows Hello
-  - Self-Service Password Reset (SSPR)
+- Supports: Conditional Access, Windows Hello, Self-Service Password Reset (SSPR)
 - Managed with **Microsoft Intune**
 
 ### Device Ownership

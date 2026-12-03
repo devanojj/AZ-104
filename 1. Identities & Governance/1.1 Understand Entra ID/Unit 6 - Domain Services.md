@@ -1,6 +1,6 @@
 Two options migrating traditional Active Directory capabilities:
-1. **Site-to-Site VPN to On-Prem AD DS:** High latency/cost; authentication traffic crosses the VPN.
-2. **Deploy Replica DC VMs in Azure:** High admin effort; replication traffic crosses the VPN while authentication stays in the cloud.
+1. **Site-to-Site VPN to On-Prem AD DS:** High latency/cost, authentication traffic crosses the VPN.
+2. **Deploy Replica DC VMs in Azure:** High admin effort, replication traffic crosses the VPN while authentication stays in the cloud.
 
 ==**Microsoft Entra Domain Services**== 
 Replaces both directly in Azure without having to deploy, manage, or patch virtual machine Domain Controllers.
