@@ -20,45 +20,27 @@
 ---
 
 ## Microsoft Entra Joined
-
 > **Best for:** Cloud-first / Cloud-only organisations
 
-### Key Features
+**Key Features**
 - Device joined directly to Microsoft Entra ID
-- User signs in using **organizational account**
+- User signs in using **organisational account**
 - SSO to **cloud and on-premises resources**
 - Supports: Conditional Access, Windows Hello, Self-Service Password Reset (SSPR)
 - Managed with **Microsoft Intune**
 
-### Device Ownership
-- Organization-owned
-
-### Deployment
-- Out of Box Experience (OOBE)
-- Windows Autopilot
-- Bulk enrollment
-
-### Remember
-- **Work device**
-- **Cloud-native**
-- No on-prem AD required
+**Device Ownership** : Organisation-owned
 
 ---
 
 ## Hybrid Microsoft Entra Joined
-
 > **Best for:** Organizations with on-premises Active Directory
 
 ### Key Features
-- Joined to:
-  - On-premises Active Directory
-  - Microsoft Entra ID
-- User signs in with organizational account
+- Joined to: On-premises Active Directory & Microsoft Entra ID
+- User signs in with organisational account
 - SSO to cloud and on-premises resources
-- Supports:
-  - Conditional Access
-  - Windows Hello for Business
-  - Self-Service Password Reset
+- Supports: Conditional Access, Windows Hello for Business, Self-Service Password Reset
 
 ### Management
 - Group Policy

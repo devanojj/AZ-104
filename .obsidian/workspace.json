@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "1. Identities & Governance/1.2 Create & Configure Identities/Unit 7 - Device Registration.md",
+                "file": "1. Identities & Governance/1.2 Create & Configure Identities/Unit 9 - Change Group License.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Unit 7 - Device Registration"
+              "title": "Unit 9 - Change Group License"
             }
           }
         ]
@@ -199,6 +199,8 @@
   },
   "active": "59c46c2421640735",
   "lastOpenFiles": [
+    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 8 - Manage Licenses.md",
+    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 7 - Device Registration.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 5 - Manage Groups.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 4 - Restore Deleted User.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 3 - Assign Licenses.md",
@@ -225,8 +227,6 @@
     "6. Exams & Labs/Gemini Practice Exam/Gemini Exams.md",
     "6. Exams & Labs/Claude Practice Exam",
     "4. Virtual Networking/Extra/DNS.md",
-    "3. Compute Resources/Extra/ACI.md",
-    "3. Compute Resources/Extra/ACI vs ACA.md",
     "4. Virtual Networking/Extra/Private DNS Zone Structure.canvas",
     "exam-50.html",
     "networking.html",

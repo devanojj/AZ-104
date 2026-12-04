@@ -1,37 +1,38 @@
-## Change Group License
+### Change Group License
 - Managed in **Microsoft 365 Admin Center**
 - **Billing → Licenses → Select License → Groups → Assign**
 
 ---
 
-# Common License Errors
-### Not Enough Licenses
+## Common License Errors
+#### Not Enough Licenses
 - Buy more licenses or free unused ones.
 - **PowerShell:** `CountViolation`
 
-### Conflicting Licenses
+#### Conflicting Licenses
 - Two service plans can't coexist.
 - Remove or disable the conflicting plan.
 - **PowerShell:** `MutuallyExclusiveViolation`
 
-### Missing Prerequisite
+#### Missing Prerequisite
 - Some add-on licenses require another license first.
 - Example: Workplace Analytics → Exchange Online.
 - **PowerShell:** `DependencyViolation`
 
-### Invalid Usage Location
+#### Invalid Usage Location
 - User's **Usage Location** must support the license.
 - Users inherit the tenant location if none is set.
 - **PowerShell:** `ProhibitedInUsageLocationViolation`
 
-### Duplicate Proxy Address
+#### Duplicate Proxy Address
 - Exchange Online proxy address must be unique.
 - Fix the address, then **Reprocess** the user/group.
 
 
 ---
 
-# Reprocess Licenses
+
+## Reprocess Licenses
 After fixing an issue:
 - **Group → Licenses → Reprocess**
 - **User → Licenses → Reprocess**
