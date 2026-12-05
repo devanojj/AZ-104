@@ -28,15 +28,10 @@
 - Exchange Online proxy address must be unique.
 - Fix the address, then **Reprocess** the user/group.
 
-
 ---
-
-
-## Reprocess Licenses
-After fixing an issue:
+*Reprocess Licenses*
 - **Group → Licenses → Reprocess**
 - **User → Licenses → Reprocess**
-
 ---
 
 # Multiple Licenses
