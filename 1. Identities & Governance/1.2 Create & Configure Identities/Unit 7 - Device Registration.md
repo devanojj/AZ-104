@@ -1,4 +1,4 @@
-### Microsoft Entra Registered
+#### Microsoft Entra Registered
 > **Best for:** Bring Your Own Device (BYOD) / Personal devices
 
 **Key Features**
@@ -19,7 +19,7 @@
 
 ---
 
-## Microsoft Entra Joined
+#### Microsoft Entra Joined
 > **Best for:** Cloud-first / Cloud-only organisations
 
 **Key Features**
@@ -33,33 +33,30 @@
 
 ---
 
-## Hybrid Microsoft Entra Joined
+#### Hybrid Microsoft Entra Joined
 > **Best for:** Organizations with on-premises Active Directory
 
-### Key Features
+**Key Features **
 - Joined to: On-premises Active Directory & Microsoft Entra ID
 - User signs in with organisational account
 - SSO to cloud and on-premises resources
 - Supports: Conditional Access, Windows Hello for Business, Self-Service Password Reset
 
-### Management
+**Management**
 - Group Policy
 - Configuration Manager (SCCM)
 - Microsoft Intune (Co-management)
 
-### When to Use
+**When to Use**
 - Existing Active Directory environment
 - Legacy Win32 applications
 - Still using Group Policy
 - Existing imaging solutions
 
-### Remember
-- **AD + Entra ID**
-- Best for hybrid environments
 
 ---
 
-## Device Comparison
+#### Device Comparison
 
 | Feature | Registered | Joined | Hybrid Joined |
 |---------|------------|---------|---------------|
@@ -73,19 +70,8 @@
 
 ---
 
-## Cloud Kerberos Trust
-- Replaces **Device Writeback** (deprecated)
-- Enables Microsoft Entra joined and Hybrid joined devices to authenticate to on-premises resources
-- Supports:
+*Cloud Kerberos Trust* 
+Replaces **Device Writeback** (deprecated)
+Enables Microsoft Entra joined and Hybrid joined devices to authenticate to on-premises resources
   - On-premises SSO
   - Windows Hello for Business
-
-> **Exam Tip:** Device Writeback is **no longer recommended**.
-
----
-
-## Quick Memory Trick
-
-- 📱 **Registered** = **Personal device (BYOD)**
-- ☁️ **Joined** = **Cloud-only work device**
-- 🏢 **Hybrid Joined** = **On-prem AD + Cloud**

@@ -1,10 +1,6 @@
-### Change Group License
 - Managed in **Microsoft 365 Admin Center**
 - **Billing → Licenses → Select License → Groups → Assign**
 
----
-
-## Common License Errors
 #### Not Enough Licenses
 - Buy more licenses or free unused ones.
 - **PowerShell:** `CountViolation`
@@ -34,19 +30,20 @@
 - **User → Licenses → Reprocess**
 ---
 
-# Multiple Licenses
+
+#### Multiple Licenses
 - A group can have multiple product licenses.
 - If one license fails, **none** of the group's licenses are assigned. This is per user
 
 ---
 
-# Deleting a Licensed Group
+#### Deleting a Licensed Group
 - Remove licenses **before** deleting the group.
 - Dependent licenses may be converted to **direct assignments**.
 
 ---
 
-# Migrating to Group-Based Licensing
+#### Migrating to Group-Based Licensing
 1. Create licensing group.
 2. Assign licenses to group.
 3. Verify inherited licenses.
@@ -56,8 +53,8 @@
 
 ---
 
-# Changing License Plans (E1 → E3)
-Before changing:
+#### Changing License Plans (E1 → E3)
+Check
 - Enough licenses available.
 - No conflicting licenses.
 - Required prerequisite licenses exist.
@@ -65,11 +62,3 @@ Before changing:
 
 ---
 
-# AZ-104 Exam Tips
-- Most licensing issues are:
-  - Insufficient licenses
-  - Conflicting plans
-  - Missing prerequisites
-  - Incorrect Usage Location
-- **Reprocess** users/groups after fixing errors.
-- Group-based licensing is preferred over direct licensing.

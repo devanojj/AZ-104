@@ -24,15 +24,4 @@ Open standard for **automating user provisioning and de-provisioning** between i
 ## API-Driven Inbound Provisioning
 Used when an HR system **doesn't support SCIM**.
 - Automation/scripts send workforce data to the **Microsoft Entra Provisioning API**
-- Supports:
-  - Workday
-  - SAP SuccessFactors
-  - Custom HR systems
-
----
-
-## AZ-104 Exam Tips
-- **SCIM = Automatic provisioning & de-provisioning**
-- Uses **SCIM 2.0**
-- Syncs users between **HR systems, Microsoft Entra ID, and applications**
-- If SCIM isn't available → Use **API-driven inbound provisioning**
+- Supports: Workday, SAP SuccessFactors, Custom HR systems

@@ -4,7 +4,6 @@ Includes users, devices, and service principals. For example, you can create a s
 ==**Microsoft 365 groups**==  
 Members access to a shared mailbox, calendar, files, SharePoint site, and more. This option also lets you give people outside of your organisation access to the group. This option is available to users and admins.
 
-
 ==**Membership Type**==
 - **Assigned** - members are added and maintained manually.
 - **Dynamic User** - users are added and removed automatically based on rules that evaluate user attributes such as department, job title, or location.

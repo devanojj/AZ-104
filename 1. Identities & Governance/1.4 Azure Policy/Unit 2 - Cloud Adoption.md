@@ -6,10 +6,6 @@ Provides **best practices, documentation, and tools** for cloud adoption. (Made 
 #### Cloud Governance
 Managing Azure usage to ensure **security, compliance, cost control, and operational consistency**.
 
-- Reduce risks.
-- Enforce standards.
-- Align cloud usage with business goals.
-
 *Steps*
 1. **Build governance team** → Define, manage, report governance.
 2. **Assess risks** → Compliance, security, cost, operations, data, AI.
