@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "1. Identities & Governance/1.4 Azure Policy/Unit 2 - Cloud Adoption.md",
+                "file": "1. Identities & Governance/1.4 Azure Policy/Unit 3 - Design Azure Policy.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Unit 2 - Cloud Adoption"
+              "title": "Unit 3 - Design Azure Policy"
             }
           }
         ]
@@ -199,6 +199,7 @@
   },
   "active": "36e799c694de0233",
   "lastOpenFiles": [
+    "1. Identities & Governance/1.4 Azure Policy/Unit 2 - Cloud Adoption.md",
     "1. Identities & Governance/1.4 Azure Policy/Unit 1 - Introduction.md",
     "1. Identities & Governance/Extra/Azure Lock.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 13 - EQ Configure Identities.md",
@@ -224,7 +225,6 @@
     "1. Identities & Governance/1.1 Understand Entra ID/Unit 3 - Vs Active Directory.md",
     "1. Identities & Governance/1.1 Understand Entra ID/Unit 2 - Examine Entra ID.md",
     "0. Prerequisite/Azure CLI.md",
-    "0. Prerequisite/Azure CLI Deeper.md",
     "exam-50-v2.html",
     "6. Exams & Labs/Claude Practice Exam",
     "4. Virtual Networking/Extra/Private DNS Zone Structure.canvas",

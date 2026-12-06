@@ -31,7 +31,6 @@ Managing Azure usage to ensure **security, compliance, cost control, and operati
 - **Identity Baseline** → Enforce RBAC & identity standards.
 - **Deployment Acceleration** → Standardise deployments using templates.
 
----
 
 #### Azure Policy
 Azure governance service that **enforces rules** and **checks compliance** across resources
@@ -44,31 +43,15 @@ Azure governance service that **enforces rules** and **checks compliance** acros
 - Integrates with **Azure DevOps**.
 
 *Common Uses*
-- Restrict **Azure regions**.
-- Restrict **VM sizes**.
-- Enforce **resource tags**.
-- Require **diagnostic logs**.
-- Recommend **system updates**.
-- Require **MFA**.
-- Enforce **geo-replication**.
+Restrict Azure **regions**, restrict **VM sizes**, enforce **resource tags**, require **diagnostic logs**, recommend **system updates**, require **MFA**, enforce **geo-replication**.
 
 *Azure Policy Evaluation*
-- Evaluates:
   - Existing resources.
   - New resource deployments.
   - Resource changes (e.g., VM resize).
 
-- Can:
   - Audit.
   - Deny.
   - Remediate.
   - Exempt specific resources.
 
----
-
-# AZ-104 Exam Facts
-- **CAF** = Framework for Azure adoption.
-- **Cloud Governance** = Ongoing management of cloud resources.
-- **Azure Policy** = Governance & compliance tool.
-- **Governance = Continuous process.**
-- **Goal:** Balance **control & compliance** with **speed & productivity**.

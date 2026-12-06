@@ -12,76 +12,46 @@ Azure governance uses **4 management levels**:
 - Management groups can be **nested**.
 - Management groups can extend **6 levels below the tenant root group**.
 
----
 #### Resource
 Basic building block of Azure.
+Examples: VM, Virtual Network, Database & AI Service
 
-Examples:
-- VM
-- Virtual Network
-- Database
-- AI Service
-
----
 #### Resource Group
 Logical container for Azure resources.
-
 - Resource must belong to **one** resource group.
 - Resource cannot belong to multiple resource groups simultaneously.
 - Actions applied to a resource group affect its resources.
 - Deleting a resource group → **deletes all resources inside it**.
 - Access permissions applied to a resource group → apply to its resources.
 
----
 #### Subscription
 Unit of **management, billing, and scale**.
-
 - Contains resource groups.
 - Has **resource quotas/limits**.
 - Provides authenticated and authorised access to Azure services.
 - Linked to an **Azure account / Microsoft Entra identity**.
 
----
 #### Management Group
 Container for **subscriptions**.
-
 - Scope above subscriptions.
 - Used for **policy, access, and compliance**.
 - Subscriptions inherit conditions from management groups.
 - Can be **nested**.
-
----
-
+-----
 #### Azure Resource Manager (ARM)
 Azure's **deployment and management service**.
-
 - Create, update, and delete resources.
 - Provides the **management layer** for Azure.
-- Supports:
-  - ARM templates
-  - RBAC
-  - Azure Policy
-  - Auditing
-  - Monitoring
-  - Tagging
-
----
+- Supports: ARM templates, RBAC, Azure Policy, Auditing, Monitoring, Tagging
 
 #### Control Plane
 Manages **Azure resources**.
-
-Examples:
-- Create VM.
-- Delete storage account.
-- Configure resources.
-- Apply policies.
+Examples: Create VM, Delete storage account, Configure resources, Apply policies.
 
 **Azure Resource Manager** handles control plane operations.
-
 **Azure Policy** operates in the control plane.
 
----
-
+-----
 #### Data Plane
 Accesses and manages the **data inside resources**.
 
