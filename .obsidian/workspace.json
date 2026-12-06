@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "e9c438ab7d4ac318",
+        "id": "cf53c14334e33b1a",
         "type": "tabs",
         "children": [
           {
-            "id": "59c46c2421640735",
+            "id": "d8e1274da8c57e45",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "1. Identities & Governance/1.2 Create & Configure Identities/Unit 9 - Change Group License.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Unit 9 - Change Group License"
+              "title": "New tab"
             }
           }
         ]
@@ -197,20 +193,25 @@
       "bases:Create new base": false
     }
   },
-  "active": "59c46c2421640735",
+  "active": "d8e1274da8c57e45",
   "lastOpenFiles": [
+    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 3 - Assign Licenses.md",
+    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 2 - Create & Configure Users.md",
+    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 1 - Introduction.md",
+    "1. Identities & Governance/1.1 Understand Entra ID/Unit 6 - Domain Services.md",
+    "1. Identities & Governance/1.1 Understand Entra ID/Unit 4 - Directory Service for Cloud Apps.md",
+    "1. Identities & Governance/1.1 Understand Entra ID/Unit 5 - P1 vs P2 Plans.md",
+    "1. Identities & Governance/Extra/Entra ID Protection.md",
+    "3. Compute Resources/Extra/App Service VNet Integration.md",
+    "3. Compute Resources/3.3 App Service/All Units - App Service.md",
+    "3. Compute Resources/Extra/Availability Zone vs Set.md",
+    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 9 - Change Group License.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 8 - Manage Licenses.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 7 - Device Registration.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 5 - Manage Groups.md",
     "1. Identities & Governance/1.2 Create & Configure Identities/Unit 4 - Restore Deleted User.md",
-    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 3 - Assign Licenses.md",
-    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 2 - Create & Configure Users.md",
-    "1. Identities & Governance/1.2 Create & Configure Identities/Unit 1 - Introduction.md",
     "1. Identities & Governance/1.1 Understand Entra ID/Unit 1 - Introduction.md",
     "1. Identities & Governance/1.1 Understand Entra ID/Unit 7 - EQ Entra ID.md",
-    "1. Identities & Governance/1.1 Understand Entra ID/Unit 6 - Domain Services.md",
-    "1. Identities & Governance/1.1 Understand Entra ID/Unit 5 - P1 vs P2 Plans.md",
-    "1. Identities & Governance/1.1 Understand Entra ID/Unit 4 - Directory Service for Cloud Apps.md",
     "1. Identities & Governance/1.1 Understand Entra ID/Unit 3 - Vs Active Directory.md",
     "1. Identities & Governance/1.1 Understand Entra ID/Unit 2 - Examine Entra ID.md",
     "0. Prerequisite/Azure CLI.md",
@@ -219,14 +220,9 @@
     "0. Prerequisite/KQL.md",
     "0. Prerequisite/WAF.md",
     "1. Identities & Governance/Extra/Privileged Identity Management.md",
-    "1. Identities & Governance/Extra/Entra ID Protection.md",
     "0. Prerequisite/ARM.md",
-    "AZ-104 Plan.md",
-    "6. Exams & Labs/Claude Practice Exam/Exam 1.md",
     "exam-50-v2.html",
-    "6. Exams & Labs/Gemini Practice Exam/Gemini Exams.md",
     "6. Exams & Labs/Claude Practice Exam",
-    "4. Virtual Networking/Extra/DNS.md",
     "4. Virtual Networking/Extra/Private DNS Zone Structure.canvas",
     "exam-50.html",
     "networking.html",

@@ -1,3 +1,5 @@
+
+
 An **App Service Plan (ASP)** represents the set of compute resources (VM instances) allocated to run one or more Azure Web Apps, API Apps, Mobile Apps, or Function Apps.
 
 ### Key Plan Attributes
@@ -87,3 +89,4 @@ For scaling based on metric + rules, its possible to autoscale with premium app 
 - More **users/traffic** → **Scale Out**
 - **Variable demand** → **Autoscale**
 - URL for staging : staging-<app>.azurewebsites.net
+

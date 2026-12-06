@@ -10,14 +10,3 @@
 | [[Microsoft Identity Manager]] (MIM)      | ❌                       | ✅                       | ✅                       |
 | [[Entra ID Protection]]                   | ❌                       | ❌                       | ✅                       |
 | [[Privileged Identity Management ]] (PIM) | ❌                       | ❌                       | ✅                       |
-
-#### Exam Facts
-- **P1 = Conditional Access**
-- **P1 = Full MFA**
-- **P1 = Password writeback**
-- **P1 = Dynamic/self-service group capabilities**
-- **P1 = Connect Health**
-- **P2 = Entra ID Protection**
-- **P2 = PIM**
-- **P2 = Risk-based identity protection**
-- **P1 & P2 = 99.9% SLA**
