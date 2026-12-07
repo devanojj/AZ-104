@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Definitions Test</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #4f6bed;
+    --accent-soft: #eef1fd;
+    --good: #0f8a5f;
+    --good-bg: #e7f6ef;
+    --good-line: #9fd9c1;
+    --bad: #c23b4b;
+    --bad-bg: #fdeced;
+    --bad-line: #f0b4bb;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171c;
+      --card: #1d2026;
+      --text: #e8eaef;
+      --muted: #9aa1ad;
+      --line: #2c313a;
+      --accent: #8098ff;
+      --accent-soft: #232a3d;
+      --good: #4fcf9b;
+      --good-bg: #16302a;
+      --good-line: #2f6b57;
+      --bad: #ef8e9a;
+      --bad-bg: #331d21;
+      --bad-line: #74424a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 32px 16px 56px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrap { width: 100%; max-width: 680px; }
+
+  header { margin-bottom: 16px; }
+
+  .bar-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .score { font-variant-numeric: tabular-nums; }
+  .score b { color: var(--text); font-weight: 600; }
+
+  .track {
+    height: 6px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 26px 22px;
+  }
+
+  /* ---------- menu ---------- */
+  .menu-head { margin-bottom: 20px; }
+  .menu-head h1 {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    margin: 0 0 4px;
+  }
+  .menu-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .topics { display: flex; flex-direction: column; gap: 9px; }
+
+  .topic-btn {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .topic-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .topic-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .topic-btn .name { flex: 1; font-weight: 550; }
+  .topic-btn .count {
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .topic-btn .arrow { color: var(--muted); font-size: 17px; line-height: 1; }
+  .topic-btn:hover .arrow, .topic-btn:hover .count { color: var(--accent); }
+
+  .topic-btn.all {
+    margin-top: 7px;
+    border-style: dashed;
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .topic-btn.all .name { color: var(--accent); }
+  .topic-btn.all .count, .topic-btn.all .arrow { color: var(--accent); }
+
+  /* ---------- quiz ---------- */
+  .topic {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  h1.q {
+    font-size: 19px;
+    line-height: 1.45;
+    font-weight: 600;
+    margin: 0 0 18px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .opt:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .key {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .opt.correct { background: var(--good-bg); border-color: var(--good-line); }
+  .opt.correct .key { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { background: var(--bad-bg); border-color: var(--bad-line); }
+  .opt.wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt.dim { opacity: .5; }
+
+  .verdict {
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .verdict.good { background: var(--good-bg); border-color: var(--good-line); }
+  .verdict.bad { background: var(--bad-bg); border-color: var(--bad-line); }
+  .verdict .label { font-weight: 600; }
+  .verdict.good .label { color: var(--good); }
+  .verdict.bad .label { color: var(--bad); }
+  .verdict p { margin: 8px 0 0; color: var(--text); }
+
+  .foot {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    min-height: 42px;
+  }
+  .hint { font-size: 13px; color: var(--muted); margin-right: auto; }
+
+  .btn {
+    font: inherit;
+    font-weight: 600;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: filter .15s ease, background .15s ease;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn.ghost { background: transparent; color: var(--accent); border-color: var(--line); filter: none; }
+  .btn.ghost:hover { background: var(--accent-soft); }
+
+  .link {
+    font: inherit;
+    font-size: 14px;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .link:hover { color: var(--accent); }
+  .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- results ---------- */
+  .result { text-align: center; padding: 10px 0 4px; }
+  .result .big {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    margin: 6px 0 2px;
+  }
+  .result .sub { color: var(--muted); margin-bottom: 22px; }
+  .result h2 { font-size: 20px; margin: 0; font-weight: 600; }
+  .result .which { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .breakdown {
+    text-align: left;
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+  .breakdown h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--muted); font-weight: 600; margin: 0 0 10px;
+  }
+  .row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 6px 0; font-size: 14px;
+  }
+  .row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+    background: var(--accent-soft);
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 18px 12px 40px; }
+    .card { padding: 20px 17px 18px; border-radius: 12px; }
+    .menu-head h1 { font-size: 20px; }
+    h1.q { font-size: 17.5px; }
+    .opt, .topic-btn { padding: 12px 13px; }
+    .topic-btn .count { font-size: 12px; }
+    .hint { display: none; }
+    .foot .btn { flex: 1; }
+    .result .big { font-size: 44px; }
+    .actions .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="header" class="hidden">
+    <div class="bar-top">
+      <span id="progress">Question 1 of 1</span>
+      <span class="score" id="score">Score <b>0</b> / 0</span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </header>
+
+  <main class="card">
+
+    <section id="menu">
+      <div class="menu-head">
+        <h1>AZ-104 — Policy Definitions</h1>
+        <p>Pick a topic to start.</p>
+      </div>
+      <div class="topics" id="topics"></div>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <span class="topic" id="topic"></span>
+      <h1 class="q" id="question"></h1>
+      <div class="options" id="options"></div>
+      <div class="verdict hidden" id="verdict"></div>
+      <div class="foot">
+        <span class="hint" id="hint">Pick an answer — or press 1-9</span>
+        <button class="link" id="quit">Back to topics</button>
+        <button class="btn hidden" id="next">Next</button>
+      </div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="result">
+        <div class="which" id="whichTopic"></div>
+        <h2 id="verdictTitle">All done</h2>
+        <div class="big" id="finalPct">0%</div>
+        <div class="sub" id="finalScore"></div>
+        <div class="actions">
+          <button class="btn" id="again">Try again</button>
+          <button class="btn ghost" id="back">Back to topics</button>
+        </div>
+        <div class="breakdown hidden" id="breakdown">
+          <h3>By section</h3>
+          <div id="rows"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const QUESTIONS =
+[
+ {
+  "section": "Definition Basics",
+  "q": "What does an Azure Policy definition describe?",
+  "options": [
+   "Who can perform actions on a resource",
+   "The compliance conditions to evaluate and the effect applied when they are met",
+   "The scope a policy is assigned to",
+   "A group of policies managed together"
+  ],
+  "answer": 1,
+  "explanation": "A policy definition = compliance conditions (`if`) + the effect to apply (`then`). Who can act is RBAC; scope belongs to the assignment; a group of policies is an initiative."
+ },
+ {
+  "section": "Definition Basics",
+  "q": "In which format are Azure Policy definitions written?",
+  "options": [
+   "YAML",
+   "Bicep only",
+   "JSON",
+   "XML"
+  ],
+  "answer": 2,
+  "explanation": "Policy definitions are JSON documents."
+ },
+ {
+  "section": "Definition Basics",
+  "q": "Which two blocks make up the core logic of a policy rule?",
+  "options": [
+   "`when` and `do`",
+   "`condition` and `action`",
+   "`match` and `apply`",
+   "`if` and `then`"
+  ],
+  "answer": 3,
+  "explanation": "`policyRule` contains `if` (conditions to evaluate) and `then` (the effect to apply)."
+ },
+ {
+  "section": "Definition Basics",
+  "q": "Inside `policyRule`, what does the `then` block contain?",
+  "options": [
+   "The effect to apply",
+   "The parameters for the policy",
+   "The list of resource types to evaluate",
+   "The remediation description"
+  ],
+  "answer": 0,
+  "explanation": "`then` holds the `effect`, e.g. `\"effect\": \"deny\"`."
+ },
+ {
+  "section": "Definition Basics",
+  "q": "In tag policies, what is the difference between a \"Require\" and an \"Inherit\" policy?",
+  "options": [
+   "Require copies the tag from the subscription; Inherit blocks deployment",
+   "Require = the tag must exist; Inherit = get the tag value from the parent",
+   "They are the same effect with different names",
+   "Require audits only; Inherit denies"
+  ],
+  "answer": 1,
+  "explanation": "Require = \"This must exist.\" Inherit = \"Get this from the parent\" (e.g. resource group or subscription)."
+ },
+ {
+  "section": "Definition Properties",
+  "q": "Which property gives a policy definition its human-readable name?",
+  "options": [
+   "`name`",
+   "`metadata.category`",
+   "`displayName`",
+   "`policyType`"
+  ],
+  "answer": 2,
+  "explanation": "`displayName` is the policy's name; `description` explains its purpose."
+ },
+ {
+  "section": "Definition Properties",
+  "q": "Which values can `policyType` have?",
+  "options": [
+   "Built-in, Custom, or Static",
+   "Allow, Deny, or Audit",
+   "Indexed or All",
+   "Global, Regional, or Zonal"
+  ],
+  "answer": 0,
+  "explanation": "`policyType` is Built-in, Custom, or Static. Indexed/All are values of `mode`."
+ },
+ {
+  "section": "Definition Properties",
+  "q": "What does the `mode` property determine?",
+  "options": [
+   "Whether the policy is enforced or audit-only",
+   "Which resource types and properties are evaluated",
+   "Whether evaluation is synchronous or asynchronous",
+   "Which management group the policy lives in"
+  ],
+  "answer": 1,
+  "explanation": "`mode` controls which resource types/properties are evaluated, e.g. `All` or `Indexed`."
+ },
+ {
+  "section": "Definition Properties",
+  "q": "A policy uses `\"mode\": \"Indexed\"`. Which resources does it evaluate?",
+  "options": [
+   "Every resource and resource group",
+   "Only resource groups and subscriptions",
+   "Only resource types that support tags and location",
+   "Only resources created after the assignment"
+  ],
+  "answer": 2,
+  "explanation": "`Indexed` limits evaluation to resource types that support tags and location — typical for tag/location policies. `All` also evaluates resource groups and subscriptions."
+ },
+ {
+  "section": "Definition Properties",
+  "q": "You want one tag policy you can assign with \"Environment\" in one place and \"CostCenter\" in another. Which property makes this possible?",
+  "options": [
+   "`metadata`",
+   "`mode`",
+   "`policyType`",
+   "`parameters`"
+  ],
+  "answer": 3,
+  "explanation": "`parameters` make a policy reusable with different values per assignment."
+ },
+ {
+  "section": "Definition Properties",
+  "q": "Where would you put a remediation description and a category for a policy?",
+  "options": [
+   "`metadata`",
+   "`policyRule`",
+   "`parameters`",
+   "`description`"
+  ],
+  "answer": 0,
+  "explanation": "`metadata` holds extra information such as `category` and the remediation description."
+ },
+ {
+  "section": "Definition Properties",
+  "q": "Which property contains the `if` and `then` blocks?",
+  "options": [
+   "`properties`",
+   "`parameters`",
+   "`policyRule`",
+   "`metadata`"
+  ],
+  "answer": 2,
+  "explanation": "`policyRule` = `if` + `then`."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which logical operator requires ALL nested conditions to be true?",
+  "options": [
+   "`anyOf`",
+   "`allOf`",
+   "`not`",
+   "`count`"
+  ],
+  "answer": 1,
+  "explanation": "`allOf` = AND."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which logical operator is true when one or more of its nested conditions are true?",
+  "options": [
+   "`anyOf`",
+   "`allOf`",
+   "`not`",
+   "`exists`"
+  ],
+  "answer": 0,
+  "explanation": "`anyOf` = OR."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "What does the `not` logical operator do?",
+  "options": [
+   "Disables the policy",
+   "Skips the resource during evaluation",
+   "Reverses the result of the condition",
+   "Removes the property from the resource"
+  ],
+  "answer": 2,
+  "explanation": "`not` inverts a condition."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "A policy must flag resources that are in East US AND missing an Owner tag. Which operator should wrap the two conditions?",
+  "options": [
+   "`anyOf`",
+   "`not`",
+   "`count`",
+   "`allOf`"
+  ],
+  "answer": 3,
+  "explanation": "Both conditions must be true at once, so use `allOf` (AND)."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which condition type evaluates a property of the resource, such as `location` or `tags`?",
+  "options": [
+   "Field",
+   "Value",
+   "Count",
+   "Effect"
+  ],
+  "answer": 0,
+  "explanation": "A Field condition evaluates resource properties."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which condition type counts how many items in an array match a condition?",
+  "options": [
+   "Field",
+   "Value",
+   "Count",
+   "anyOf"
+  ],
+  "answer": 2,
+  "explanation": "Count counts matching array members (e.g. NSG rules that allow port 22)."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which condition type evaluates a value — such as a template function result or parameter — rather than a resource field?",
+  "options": [
+   "Field",
+   "Value",
+   "Count",
+   "Mode"
+  ],
+  "answer": 1,
+  "explanation": "A Value condition evaluates a value (literal, parameter or function result)."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "You want to allow only resources in `eastus` or `westeurope`, supplied as a list. Which operator fits best for the deny condition on `location`?",
+  "options": [
+   "`equals`",
+   "`contains`",
+   "`notIn`",
+   "`like`"
+  ],
+  "answer": 2,
+  "explanation": "`notIn` with an array of allowed locations matches anything outside the list, which you then deny."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which operator would you use to match VM names with a wildcard pattern such as `web-*`?",
+  "options": [
+   "`like`",
+   "`equals`",
+   "`in`",
+   "`greater`"
+  ],
+  "answer": 0,
+  "explanation": "`like` / `notLike` support the `*` wildcard."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which operator checks whether a property (for example a tag) is present at all?",
+  "options": [
+   "`contains`",
+   "`equals`",
+   "`in`",
+   "`exists`"
+  ],
+  "answer": 3,
+  "explanation": "`exists` takes `\"true\"` or `\"false\"` — e.g. `\"exists\": \"false\"` matches resources missing the tag."
+ },
+ {
+  "section": "Conditions & Operators",
+  "q": "Which pair of operators compares numbers such as disk size?",
+  "options": [
+   "`like` / `notLike`",
+   "`greater` / `lessOrEquals`",
+   "`in` / `notIn`",
+   "`contains` / `notContains`"
+  ],
+  "answer": 1,
+  "explanation": "`greater`, `greaterOrEquals`, `less`, `lessOrEquals` are the numeric comparison operators."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Which effect blocks a non-compliant resource from being created or updated?",
+  "options": [
+   "audit",
+   "modify",
+   "deny",
+   "auditIfNotExists"
+  ],
+  "answer": 2,
+  "explanation": "`deny` blocks the non-compliant request."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Management wants a report of non-compliant resources without blocking any deployments. Which effect?",
+  "options": [
+   "audit",
+   "deny",
+   "denyAction",
+   "disabled"
+  ],
+  "answer": 0,
+  "explanation": "`audit` logs non-compliance without blocking."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Which effect can add, update, or remove tags on resources?",
+  "options": [
+   "append",
+   "modify",
+   "deployIfNotExists",
+   "audit"
+  ],
+  "answer": 1,
+  "explanation": "`modify` adds, updates or removes properties/tags. `append` only adds, and is largely obsolete."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Which effect adds properties during creation or update and is considered largely obsolete?",
+  "options": [
+   "modify",
+   "manual",
+   "append",
+   "deny"
+  ],
+  "answer": 2,
+  "explanation": "`append` adds properties during create/update; `modify` is the modern replacement."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Every VM must have the Azure Monitor agent extension. If it's missing, Azure should deploy it automatically. Which effect?",
+  "options": [
+   "auditIfNotExists",
+   "modify",
+   "append",
+   "deployIfNotExists"
+  ],
+  "answer": 3,
+  "explanation": "`deployIfNotExists` deploys a related resource when it's missing."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "You only want to REPORT VMs that don't have diagnostic settings configured — not fix them. Which effect?",
+  "options": [
+   "auditIfNotExists",
+   "deployIfNotExists",
+   "deny",
+   "modify"
+  ],
+  "answer": 0,
+  "explanation": "`auditIfNotExists` audits when a related resource/configuration is missing. `deployIfNotExists` would fix it."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Which effect blocks specific actions on resources, and which action does it currently support?",
+  "options": [
+   "deny — CREATE",
+   "denyAction — DELETE",
+   "denyAction — UPDATE",
+   "modify — DELETE"
+  ],
+  "answer": 1,
+  "explanation": "`denyAction` blocks specific actions; currently only DELETE."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Production databases must never be deleted, but they can still be created and updated. Which effect?",
+  "options": [
+   "deny",
+   "audit",
+   "denyAction",
+   "disabled"
+  ],
+  "answer": 2,
+  "explanation": "`denyAction` blocks the DELETE action while allowing other operations. `deny` blocks non-compliant create/update requests."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "Which effect turns a policy off without deleting it?",
+  "options": [
+   "audit",
+   "manual",
+   "append",
+   "disabled"
+  ],
+  "answer": 3,
+  "explanation": "`disabled` disables the policy — handy when testing or when a parameterised effect needs to be switched off."
+ },
+ {
+  "section": "Policy Effects",
+  "q": "A compliance control can't be checked automatically, so someone must attest to it. Which effect?",
+  "options": [
+   "manual",
+   "audit",
+   "auditIfNotExists",
+   "disabled"
+  ],
+  "answer": 0,
+  "explanation": "`manual` requires manual compliance attestation."
+ },
+ {
+  "section": "Policy Evaluation",
+  "q": "Which group of effects is evaluated synchronously, during the request?",
+  "options": [
+   "audit, auditIfNotExists, deployIfNotExists",
+   "deny, modify, append, denyAction, disabled",
+   "manual only",
+   "deny and audit only"
+  ],
+  "answer": 1,
+  "explanation": "Synchronous: `deny`, `modify`, `append`, `denyAction`, `disabled`."
+ },
+ {
+  "section": "Policy Evaluation",
+  "q": "Which group of effects is evaluated asynchronously?",
+  "options": [
+   "deny, append, modify",
+   "denyAction, disabled",
+   "audit, auditIfNotExists, deployIfNotExists",
+   "manual, deny"
+  ],
+  "answer": 2,
+  "explanation": "Asynchronous: `audit`, `auditIfNotExists`, `deployIfNotExists`."
+ },
+ {
+  "section": "Policy Evaluation",
+  "q": "How is the `manual` effect evaluated?",
+  "options": [
+   "Synchronously",
+   "Asynchronously",
+   "Only when remediation runs",
+   "Manually"
+  ],
+  "answer": 3,
+  "explanation": "`manual` sits in its own category: manual evaluation through attestation."
+ },
+ {
+  "section": "Policy Evaluation",
+  "q": "Two policies apply to the same resource group: one audits a setting, the other denies it. What happens when a non-compliant resource is deployed?",
+  "options": [
+   "It is denied — effects are cumulative and the most restrictive wins",
+   "It is audited — the first assigned policy wins",
+   "It is allowed — conflicting policies cancel out",
+   "Deployment fails with a policy conflict error"
+  ],
+  "answer": 0,
+  "explanation": "With multiple policies, effects are cumulative and the most restrictive result wins."
+ },
+ {
+  "section": "Policy Evaluation",
+  "q": "Is `modify` evaluated synchronously or asynchronously?",
+  "options": [
+   "Asynchronously",
+   "Synchronously",
+   "Manually",
+   "Only during compliance scans"
+  ],
+  "answer": 1,
+  "explanation": "`modify` is synchronous — it changes the request as it is processed."
+ },
+ {
+  "section": "Reading a Policy",
+  "q": "In the example policy, the rule is `\"field\": \"[concat('tags[', parameters('tagName'), ']')]\"` with `\"exists\": \"false\"` and effect `deny`. What does it do?",
+  "options": [
+   "Adds the tag to resources that don't have it",
+   "Blocks creating resources that are missing the tag named by `tagName`",
+   "Audits resources that have the tag",
+   "Copies the tag from the resource group"
+  ],
+  "answer": 1,
+  "explanation": "If the tag does not exist → `deny`. So resources without the tag are blocked."
+ },
+ {
+  "section": "Reading a Policy",
+  "q": "In the example policy, `tagName` has `\"defaultValue\": \"Environment\"`. What happens if the assignment doesn't supply a value?",
+  "options": [
+   "The assignment fails",
+   "The policy checks for a tag named `tagName`",
+   "The policy checks for the `Environment` tag",
+   "The policy is disabled"
+  ],
+  "answer": 2,
+  "explanation": "`defaultValue` is used when no value is passed at assignment time."
+ },
+ {
+  "section": "Reading a Policy",
+  "q": "You want the example tag policy to report missing tags instead of blocking deployments. What do you change?",
+  "options": [
+   "`mode` from `Indexed` to `All`",
+   "`exists` from `\"false\"` to `\"true\"`",
+   "`policyType` from `Custom` to `Built-in`",
+   "`effect` from `deny` to `audit`"
+  ],
+  "answer": 3,
+  "explanation": "The effect in `then` decides what happens; `audit` reports without blocking."
+ },
+ {
+  "section": "Reading a Policy",
+  "q": "In the example, what is the purpose of `\"category\": \"Tags\"` and `\"RemediationDescription\"`?",
+  "options": [
+   "They are metadata — extra information about the policy",
+   "They are conditions evaluated by the rule",
+   "They define the policy's scope",
+   "They are parameters set at assignment"
+  ],
+  "answer": 0,
+  "explanation": "Both sit under `metadata`, which carries extra information including the remediation description."
+ },
+ {
+  "section": "Reading a Policy",
+  "q": "Why does the example tag policy use `\"mode\": \"Indexed\"`?",
+  "options": [
+   "So it runs asynchronously",
+   "So it can only be assigned at subscription scope",
+   "So it only evaluates resource types that support tags",
+   "So it becomes a built-in policy"
+  ],
+  "answer": 2,
+  "explanation": "Tag policies use `Indexed` so resource types that can't hold tags aren't flagged."
+ }
+];
+
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+// escape first, then turn `...` into <code>
+function fmt(s) {
+  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// topics in the order they appear in the notes
+const TOPICS = [];
+QUESTIONS.forEach(q => { if (!TOPICS.includes(q.section)) TOPICS.push(q.section); });
+
+const ALL = '__all__';
+let topic = null, order = [], idx = 0, score = 0, answered = false, perSection = {};
+
+/* ---------------- menu ---------------- */
+
+function buildMenu() {
+  const box = $('topics');
+  box.innerHTML = '';
+
+  TOPICS.forEach(name => {
+    const n = QUESTIONS.filter(q => q.section === name).length;
+    box.appendChild(topicButton(name, name, `${n} question${n === 1 ? '' : 's'}`, false));
+  });
+
+  box.appendChild(topicButton(ALL, 'All topics', `${QUESTIONS.length} questions`, true));
+}
+
+function topicButton(value, label, count, isAll) {
+  const b = document.createElement('button');
+  b.className = 'topic-btn' + (isAll ? ' all' : '');
+  b.innerHTML =
+    `<span class="name">${esc(label)}</span>` +
+    `<span class="count">${count}</span>` +
+    `<span class="arrow">&rsaquo;</span>`;
+  b.addEventListener('click', () => startTopic(value));
+  return b;
+}
+
+function showMenu() {
+  topic = null;
+  $('menu').classList.remove('hidden');
+  $('quiz').classList.add('hidden');
+  $('results').classList.add('hidden');
+  $('header').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- quiz ---------------- */
+
+function startTopic(which) {
+  topic = which;
+  const pool = QUESTIONS
+    .map((q, i) => i)
+    .filter(i => which === ALL || QUESTIONS[i].section === which);
+
+  order = shuffle(pool);
+  idx = 0;
+  score = 0;
+  perSection = {};
+
+  $('menu').classList.add('hidden');
+  $('results').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  $('header').classList.remove('hidden');
+  render();
+  window.scrollTo(0, 0);
+}
+
+function topicLabel() {
+  return topic === ALL ? 'All topics' : topic;
+}
+
+function render() {
+  answered = false;
+  const q = QUESTIONS[order[idx]];
+
+  $('progress').textContent = `Question ${idx + 1} of ${order.length}`;
+  $('score').innerHTML = `Score <b>${score}</b> / ${idx}`;
+  $('fill').style.width = (idx / order.length * 100) + '%';
+
+  $('topic').textContent = q.section || '';
+  $('topic').classList.toggle('hidden', !q.section);
+  $('question').innerHTML = fmt(q.q);
+
+  const box = $('options');
+  box.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<span class="key">${i + 1}</span><span>${fmt(opt)}</span>`;
+    b.addEventListener('click', () => choose(i));
+    box.appendChild(b);
+  });
+
+  const v = $('verdict');
+  v.className = 'verdict hidden';
+  v.innerHTML = '';
+  $('next').classList.add('hidden');
+  $('hint').textContent = 'Pick an answer — or press 1-9';
+}
+
+function choose(picked) {
+  if (answered) return;
+  answered = true;
+
+  const q = QUESTIONS[order[idx]];
+  const right = picked === q.answer;
+  if (right) score++;
+
+  const sec = q.section || 'Other';
+  if (!perSection[sec]) perSection[sec] = { right: 0, total: 0 };
+  perSection[sec].total++;
+  if (right) perSection[sec].right++;
+
+  [...$('options').children].forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('correct');
+    else if (i === picked) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  const v = $('verdict');
+  v.className = 'verdict ' + (right ? 'good' : 'bad');
+  let html = `<span class="label">${right ? 'Correct' : 'Not quite'}</span>`;
+  if (!right) html += ` — the answer is <strong>${fmt(q.options[q.answer])}</strong>`;
+  if (q.explanation) html += `<p>${fmt(q.explanation)}</p>`;
+  v.innerHTML = html;
+
+  $('score').innerHTML = `Score <b>${score}</b> / ${idx + 1}`;
+  $('fill').style.width = ((idx + 1) / order.length * 100) + '%';
+
+  const next = $('next');
+  next.textContent = idx + 1 < order.length ? 'Next' : 'See results';
+  next.classList.remove('hidden');
+  next.focus();
+  $('hint').textContent = 'Press Enter to continue';
+}
+
+function advance() {
+  idx++;
+  if (idx < order.length) render();
+  else finish();
+}
+
+/* ---------------- results ---------------- */
+
+function finish() {
+  $('quiz').classList.add('hidden');
+  $('results').classList.remove('hidden');
+
+  const pct = Math.round(score / order.length * 100);
+  $('whichTopic').textContent = topicLabel();
+  $('finalPct').textContent = pct + '%';
+  $('finalScore').textContent = `${score} of ${order.length} correct`;
+  $('verdictTitle').textContent =
+    pct >= 90 ? 'Exam ready' : pct >= 75 ? 'Nearly there' : pct >= 50 ? 'Worth another pass' : 'Back to the notes';
+  $('progress').textContent = `Finished — ${order.length} questions`;
+  $('fill').style.width = '100%';
+
+  // the per-section table only tells you anything when more than one section ran
+  const sections = Object.keys(perSection);
+  const bd = $('breakdown');
+  if (sections.length > 1) {
+    const rows = $('rows');
+    rows.innerHTML = '';
+    TOPICS.filter(t => perSection[t]).forEach(name => {
+      const s = perSection[name];
+      const div = document.createElement('div');
+      div.className = 'row';
+      div.innerHTML = `<span>${esc(name)}</span><span>${s.right} / ${s.total}</span>`;
+      rows.appendChild(div);
+    });
+    bd.classList.remove('hidden');
+  } else {
+    bd.classList.add('hidden');
+  }
+
+  $('again').focus();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- wiring ---------------- */
+
+$('next').addEventListener('click', advance);
+$('again').addEventListener('click', () => startTopic(topic));
+$('back').addEventListener('click', showMenu);
+$('quit').addEventListener('click', showMenu);
+
+document.addEventListener('keydown', e => {
+  if ($('quiz').classList.contains('hidden')) return;   // only while a question is up
+  if (!answered && /^[1-9]$/.test(e.key)) {
+    const i = Number(e.key) - 1;
+    if (i < QUESTIONS[order[idx]].options.length) { e.preventDefault(); choose(i); }
+  } else if (answered && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    advance();
+  } else if (e.key === 'Escape') {
+    showMenu();
+  }
+});
+
+buildMenu();
+showMenu();
+</script>
+</body>
+</html>

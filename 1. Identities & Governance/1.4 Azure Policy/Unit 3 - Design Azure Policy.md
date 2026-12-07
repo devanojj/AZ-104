@@ -85,19 +85,3 @@ RBAC → Azure Policy → Resource Provider
 - Existing non-compliant resources are **flagged**, not automatically deleted.
 - Future deployments can be **blocked** by the policy.
 
----
-
-# AZ-104 Exam Facts
-
-- **Management Group** → manages subscriptions.
-- **Subscription** → management, billing, scale.
-- **Resource Group** → contains resources.
-- **Resource** → individual Azure service.
-- **Higher scope → lower scopes inherit settings.**
-- **ARM** → deployment & management.
-- **Control Plane** → manages resources.
-- **Data Plane** → accesses resource data.
-- **RBAC is evaluated before Azure Policy.**
-- **Greenfield** → policy exists before resource.
-- **Brownfield** → resources exist before policy.
-- **Brownfield compliance scan** → automatically approximately every 24 hours.

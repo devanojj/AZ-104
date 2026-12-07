@@ -9,7 +9,6 @@ Require = "This must exist."
 Inherit = "Get this from the parent."
 
 ---
-
 #### Policy Definition Properties
 
 - **displayName** → Policy name.
@@ -19,25 +18,20 @@ Inherit = "Get this from the parent."
 - **parameters** → Makes policies reusable with different values.
 - **policyRule** → Contains `if` + `then`.
 - **metadata** → Extra information, including remediation description  
-
 ---
 
 #### Policy Conditions
-
 *Logical Operators*
-
 - **allOf** → All conditions must be true (**AND**).
 - **anyOf** → One or more conditions must be true (**OR**).
 - **not** → Reverses the condition.
 
 *Condition Types*
-
 - **Field** → Evaluates resource properties.
 - **Value** → Evaluates a value.
 - **Count** → Counts matching items in an array.
 
 *Common Operators*
-
 - `equals` / `notEquals`
 - `in` / `notIn`
 - `like` / `notLike`
@@ -47,25 +41,22 @@ Inherit = "Get this from the parent."
 - `less` / `lessOrEquals`
 
 ---
-
 #### Policy Effects
 
-| Effect | Purpose |
-|---|---|
-| **deny** | Blocks non-compliant resource requests. |
-| **audit** | Logs non-compliance without blocking. |
-| **modify** | Adds, updates, or removes properties/tags. |
-| **append** | Adds properties during creation/update; largely obsolete. |
-| **deployIfNotExists** | Deploys a related resource if missing. |
-| **auditIfNotExists** | Audits when a related resource/configuration is missing. |
-| **denyAction** | Blocks specific actions; currently **DELETE**. |
-| **disabled** | Disables the policy. |
-| **manual** | Requires manual compliance attestation. |
+| Effect                | Purpose                                                   |
+| --------------------- | --------------------------------------------------------- |
+| **deny**              | Blocks non-compliant resource requests.                   |
+| **audit**             | Logs non-compliance without blocking.                     |
+| **modify**            | Adds, updates, or removes properties/tags.                |
+| **append**            | Adds properties during creation/update; largely obsolete. |
+| **deployIfNotExists** | Deploys a related resource if missing.                    |
+| **auditIfNotExists**  | Audits when a related resource/configuration is missing.  |
+| **denyAction**        | Blocks specific actions; currently **DELETE**.            |
+| **disabled**          | Disables the policy.                                      |
+| **manual**            | Requires manual compliance attestation.                   |
 
 ---
-
 #### Policy Evaluation
-
 - **Synchronous** → `deny`, `modify`, `append`, `denyAction`, `disabled`.
 - **Asynchronous** → `audit`, `auditIfNotExists`, `deployIfNotExists`.
 - **Manual** → `manual`.

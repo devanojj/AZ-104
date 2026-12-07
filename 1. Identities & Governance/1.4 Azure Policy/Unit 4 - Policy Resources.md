@@ -17,28 +17,20 @@ Defines:
 
 #### Initiative
 Also called a **Policy Set**.
-
 Groups multiple **policy definitions** into one manageable unit.
 
 - Simplifies policy assignment.
 - Simplifies compliance management.
 - Used for broader goals such as **regulatory compliance**.
 
-**Built-in Initiative** → Collection of built-in policies.
-**Custom Initiative** → Collection of custom policies.
+**Built-in Initiative** → Collection of built-in policies → Provided by Azure Resource Providers.
+**Custom Initiative** → Collection of custom policies → Created when no built-in policy meets requirements.
 
-#### Built-in vs Custom Policy
-- **Built-in Policy** → Provided by Azure Resource Providers.
-- **Custom Policy** → Created when no built-in policy meets requirements.
 ---
 
 #### Policy Assignment
 Defines **which resources are evaluated** by a policy or initiative.
-
-Can be assigned at:
-- Management group
-- Subscription
-- Resource group
+Can be assigned at: Management group, Subscription or Resource group
 
 *Key Options*
 - **Resource selectors** → Gradual rollout by resource type/location.
@@ -52,13 +44,11 @@ Can be assigned at:
 
 #### Policy Exemption
 Excludes resources or resource hierarchies from **policy evaluation**.
-
 - Created **after assignment**.
 - Exempt resources still count toward **overall compliance**.
 - Similar effect to excluded scopes.
 
 *Types*
-
 - **Mitigated** → Compliance achieved through another method.
 - **Waiver** → Temporary acceptance of noncompliance.
 ---
