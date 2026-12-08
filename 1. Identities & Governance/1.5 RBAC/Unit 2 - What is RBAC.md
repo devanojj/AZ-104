@@ -1,8 +1,4 @@
 **RBAC** built on **Azure Resource Manager (ARM)**.
-- Give users only the permissions they need.
-- Balance **team autonomy** with **central governance**.
-- Works with **Microsoft Entra ID**.
-
 Every role assignment has **3 elements**:
 
 |Element|Meaning|
@@ -22,30 +18,27 @@ The identity receiving permissions.
 A collection of permissions that determines what actions can be performed.
 Common built-in roles:
 
-- **Owner**
+**Owner**
     - Full access
-    - Can **delegate access** to others
-- **Contributor**
+    - Can delegate access to others
+**Contributor**
     - Can create and manage Azure resources
     - **Cannot grant access**
-- **Reader**
+**Reader**
     - Can view resources
     - Cannot modify them
-- **User Access Administrator**
+**User Access Administrator**
     - Can manage **user access** to Azure resources
-- **Custom roles**
+**Custom roles**
     - Created when built-in roles don't meet requirements
 
 **Exam Tip**
-
 > **Owner = Contributor + ability to delegate access**
+
 ---
 #### 3. Scope — Where
 Determines where the role applies.
-- Management group
-- Subscription
-- Resource group
-- Individual resource
+Management group | Subscription | Resource group | Individual resource
 
 Example:
 - Website Contributor at **resource group scope**
@@ -123,19 +116,16 @@ If there is a NotAction and an Action - the Actions wins! As it in not an explic
 ---
 #### Key Exam Facts
 - **Microsoft Entra ID** → authentication/identity + directory.
-- **Azure RBAC** → authorization/access to Azure resources.
-- **Microsoft Entra Connect** → connects on-premises AD with Microsoft Entra ID.
-- **1 subscription → 1 Microsoft Entra directory**.
-- **Resource → 1 resource group**.
-- **Resource group → 1 subscription**.
-- **RBAC scope:** Management group → Subscription → Resource group → Resource.
+- **Azure RBAC** → authorisation/access to Azure resources.
 - Parent-scope permissions are **inherited**.
 - RBAC assignment = **Who + What + Where**.
+
 - **Owner** can delegate access.
 - **Contributor** cannot delegate access.
 - **Reader** can only view.
 - **User Access Administrator** manages access.
 - **Access control (IAM)** = portal for RBAC.
+
 - Azure RBAC uses an **allow model**.
 - Multiple role assignments can **combine permissions**.
 - **Actions − NotActions = effective permissions**.

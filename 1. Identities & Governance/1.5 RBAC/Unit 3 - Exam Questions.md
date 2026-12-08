@@ -1,4 +1,3 @@
-## Check your knowledge
 **What is a role definition in Azure?**
 - *A collection of permissions with a name that is assignable to a user, group, or application. (correct)* 
 - The collection of users, groups, or applications that have permissions to a role.
