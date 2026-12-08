@@ -2,14 +2,18 @@ Determines whether resources are **compliant** with assigned policies.
 
 ---
 #### Evaluation Triggers
-Policy evaluation occurs when: Policy/initiative is assigned or updated, resource is created or updated, policy exemption is created, updated, or deleted.
+Policy evaluation occurs when:
+- A policy or initiative is assigned or updated.
+- A resource is created or updated within an assigned scope.
+- A policy exemption is created, updated or deleted.
 
 #### Evaluation Timing
-- **Automatic full scan** → Every **24 hours**.
-- **Manual scan** → Can be triggered with `az policy state trigger-scan`.
-- New policy assignment can take up to **30 minutes** to propagate.
+- **New assignment** → Approximately 5 minutes to apply before evaluation begins.
+- **Resource creation/update** → Compliance results typically available in ~15 minutes.
+- **Automatic full scan** → Every 24 hours.
+- **Manual scan** → Triggered using `az policy state trigger-scan`.
 
-> **Exam Tip:** Policy scans are not necessarily immediate.
+> **AZ-104 Exam Tip:** Policy enforcement can happen during resource creation/update, but compliance results may take time to appear. Daily compliance scans occur every 24 hours.
 
 ---
 #### Compliance States
