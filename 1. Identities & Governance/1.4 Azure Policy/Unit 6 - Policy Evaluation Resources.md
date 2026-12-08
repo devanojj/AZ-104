@@ -32,7 +32,7 @@ Controls whether a policy effect is enforced.
 - Policy effect is enforced.
 - Activity log entries generated.
 
-**Disabled (`DoNotEnforce`)**
+**Disabled / DoNotEnforce**
 - Policy is evaluated but effect **isn't enforced**.
 - No Activity Log entry from the effect.
 - Used for **What-If testing**.
@@ -58,13 +58,3 @@ Controls whether a policy effect is enforced.
 **Azure Policy → Event Grid → Event Handler**
 - Event Grid → Routes policy state change events.
 - Event handlers: Azure Functions & Logic Apps
-
----
-#### AZ-104 Exam Facts
-- **Full compliance scan** → Every **24 hours**.
-- **DoNotEnforce** → Evaluate without enforcing.
-- **Disabled effect** → No evaluation.
-- **Deployment rings** → Safely roll out policies.
-- **Event Grid** → React to Azure Policy state changes.
-- **ARM Request Sequence:** RBAC ("Can you?") → Azure Policy ("Should you?") → Resource Provider ("Build it").
-- **Deny Policy:** Evaluates pre-creation; blocks non-compliant requests before reaching the Resource Provider.

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "1. Identities & Governance/1.4 Azure Policy/Unit 6 - Policy Evaluation Resources.md",
+                "file": "1. Identities & Governance/1.4 Azure Policy/Unit 7 - EQ Policy.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Unit 6 - Policy Evaluation Resources"
+              "title": "Unit 7 - EQ Policy"
             }
           }
         ]
@@ -200,8 +200,8 @@
   },
   "active": "6f988696be9ff725",
   "lastOpenFiles": [
-    "1. Identities & Governance/1.4 Azure Policy/Unit 7 - EQ Policy.md",
     "1. Identities & Governance/1.4 Azure Policy/Unit 6 - Policy Evaluation Resources.md",
+    "1. Identities & Governance/1.4 Azure Policy/Unit 7 - EQ Policy.md",
     "1. Identities & Governance/Extra/Policy.md",
     "1. Identities & Governance/Extra/Policy DenyAction.md",
     "1. Identities & Governance/1.4 Azure Policy/Unit 5 - Policy Definitions.md",
