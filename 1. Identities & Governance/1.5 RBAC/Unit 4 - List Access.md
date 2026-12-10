@@ -1,9 +1,3 @@
-- Use the Azure portal to view:
-    - Your assigned **RBAC roles**
-    - Resource group role assignments
-    - Available Azure roles
-
----
 #### View Your Own Role Assignments
 _Steps_
 1. Sign in to **Azure portal**.
