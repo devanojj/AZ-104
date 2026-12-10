@@ -4,4 +4,4 @@ A `ReadOnly` resource lock applied to a resource group prevents modifications 
 - **Data plane:** Reading, uploading, modifying, or deleting data inside supported services is not blocked by the resource lock.
 
 
-*Understand this more*
+*Understand this more!*

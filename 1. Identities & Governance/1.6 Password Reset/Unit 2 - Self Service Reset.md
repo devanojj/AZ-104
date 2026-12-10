@@ -3,7 +3,6 @@ Can be used from a **web browser** or **Windows sign-in screen**.
 ---
 #### How SSPR Works
 _Steps_
-
 1. User opens the **password-reset portal** or selects **Can't access your account**.
 2. User enters their **username** and completes CAPTCHA.
 3. User verifies their identity using configured authentication methods.
