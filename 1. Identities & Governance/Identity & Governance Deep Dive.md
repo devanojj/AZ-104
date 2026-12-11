@@ -1,7 +1,7 @@
 The official sub-skills are three groups:
-1. **Manage Microsoft Entra users and groups** — create users and groups, manage user and group properties, manage licences, manage external users, configure self-service password reset (SSPR)
-2. **Manage access to Azure resources** — manage built-in Azure roles, assign roles at different scopes, interpret access assignments
-3. **Manage Azure subscriptions and governance** — Azure Policy, resource locks, tags, resource groups, subscriptions, costs (alerts, budgets, Azure Advisor), management groups
+1. **Manage Microsoft Entra users and groups** : create users and groups, manage user and group properties, manage licences, manage external users, configure self-service password reset (SSPR)
+2. **Manage access to Azure resources** : manage built-in Azure roles, assign roles at different scopes, interpret access assignments
+3. **Manage Azure subscriptions and governance** : Azure Policy, resource locks, tags, resource groups, subscriptions, costs (alerts, budgets, Azure Advisor), management groups
 
 > [!warning] Things that changed recently — older study material is wrong on these
 > * A new **Azure Policy assignment** takes about **5 minutes** to apply; results for a new/updated resource appear in about **15 minutes**; the full compliance scan runs every **24 hours**. Older material says 30 minutes.
@@ -13,9 +13,9 @@ The official sub-skills are three groups:
 ---
 ## 1. Microsoft Entra ID Fundamentals
 ### Tenant, Directory, Subscription
-* A **tenant** is a dedicated instance of Microsoft Entra ID (the directory) for an organisation.
-* **Every subscription trusts exactly one tenant.** A tenant can have many subscriptions.
-* Identity is in Entra ID; authorisation to Azure resources is **Azure RBAC** — two separate systems.
+* A tenant is a dedicated instance of Microsoft Entra ID (the directory) for an organisation.
+* Every subscription trusts exactly one tenant. A tenant can have many subscriptions.
+* Identity is in Entra ID, authorisation to Azure resources is Azure RBAC. Two separate systems.
 
 ### Entra ID vs Active Directory Domain Services
 |            | **Microsoft Entra ID**                                  | **AD DS** (on-premises)     |
@@ -51,11 +51,11 @@ See [[Entra ID Protection]], [[Privileged Identity Management]], [[Conditional A
 ## 2. Users
 
 ### User Types
-|Source|Description|
-|---|---|
-|**Cloud identity**|Created in Entra ID|
-|**Directory-synchronised**|Synced from on-prem AD — **edit them on-premises** (AD is the source of authority)|
-|**Guest** (external)|Invited B2B user; `userType = Guest`|
+| Source                     | Description                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| **Cloud identity**         | Created in Entra ID                                                                |
+| **Directory-synchronised** | Synced from on-prem AD — **edit them on-premises** (AD is the source of authority) |
+| **Guest** (external)       | Invited B2B user; `userType = Guest`                                               |
 
 ### Creating Users
 * **Portal:** *New user → Create new user* (member) or *Invite external user* (guest).
@@ -69,13 +69,14 @@ See [[Entra ID Protection]], [[Privileged Identity Management]], [[Conditional A
 * Minimum role to manage users: **User Administrator**. Don't use Global Administrator for routine tasks.
 
 ### Deleting & Restoring
-* Deleted users are **soft-deleted for 30 days** and can be **restored with all properties** (licences too, even if you're now over your licence count). After 30 days they're **permanently deleted** and can't be recovered — not even by Microsoft.
-* **Microsoft 365 groups** are also soft-deleted for 30 days. **Security groups are deleted permanently** straight away.
-* A **synced** user deleted in the cloud may be **re-created at the next sync** if it still exists on-prem.
+* Deleted users are soft-deleted for 30 days and can be restored with all properties (licences too, even if you're now over your licence count). After 30 days they're permanently deleted and can't be recovered, not even by Microsoft.
+* Microsoft 365 groups are also soft-deleted for 30 days. Security groups are deleted permanently straight away.
+* A synced user deleted in the cloud may be re-created at the next sync if it still exists on-prem.
 
 ### Administrative Units & Custom Security Attributes
-* **Administrative unit (AU)** — a container of users/groups/devices that **scopes an Entra admin role** (e.g. Helpdesk Administrator for only the London users). Needs **P1 for the AU admins**. See [[AU]], [[AU vs Security Group]].
-* **Custom security attributes** — business-specific key/values on users and apps (e.g. `Project=Falcon`) usable in access decisions and ABAC conditions. Managed by **Attribute Definition Administrator** and **Attribute Assignment Administrator** — **Global Administrator has no access by default**. See [[Security Attributes]], [[Attribute Definition Administrator]].
+* Administrative unit (AU) : a container of users/groups/devices that scopes an Entra admin role (e.g. Helpdesk Administrator for only the London users). Needs P1 for the AU admins. See [[AU]], [[AU vs Security Group]].
+
+* Custom security attributes : business-specific key/values on users and apps (e.g. `Project=Falcon`) usable in access decisions and ABAC conditions. Managed by Attribute Definition Administrator and Attribute Assignment Administrator — Global Administrator has no access by default. See [[Security Attributes]], [[Attribute Definition Administrator]].
 
 ---
 ## 3. Groups

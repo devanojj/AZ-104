@@ -3,4 +3,4 @@
 - **Asynchronous:** `Audit`, `AuditIfNotExists`, `DeployIfNotExists` – evaluated after the resource request.
 
 
-**Exam tip:** Deny blocks deployment; Audit records non-compliance; DeployIfNotExists triggers remediation.
+**Exam tip:** Deny blocks deployment, Audit records non-compliance; DeployIfNotExists triggers remediation.

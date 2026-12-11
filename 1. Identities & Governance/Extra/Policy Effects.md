@@ -1,5 +1,5 @@
 **auditIfNotExists**
-Checks whether a related resource exists; flags it if missing.
+Checks whether a related resource exists, flags it if missing.
 
 **modify**
 Changes or adds properties to an existing resource.
