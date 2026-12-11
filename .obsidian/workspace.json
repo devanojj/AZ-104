@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "1. Identities & Governance/Extra/Cloud App Discovery.md",
+                "file": "1. Identities & Governance/Extra/Licensing.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Cloud App Discovery"
+              "title": "Licensing"
             }
           }
         ]
@@ -199,6 +199,15 @@
   },
   "active": "6f988696be9ff725",
   "lastOpenFiles": [
+    "1. Identities & Governance/Extra/Identity.md",
+    "1. Identities & Governance/Extra/GPO.md",
+    "1. Identities & Governance/Extra/Entra ID Protection.md",
+    "1. Identities & Governance/Extra/Entra Connect Health.md",
+    "1. Identities & Governance/Extra/Entra Cloud Sync.md",
+    "1. Identities & Governance/Extra/Microsoft Entra Connect Sync.md",
+    "1. Identities & Governance/Extra/Errors.md",
+    "1. Identities & Governance/Extra/Conditional Access.md",
+    "1. Identities & Governance/Extra/Cloud App Discovery.md",
     "1. Identities & Governance/Extra/Azure Tags.md",
     "1. Identities & Governance/Extra/Azure Lock.md",
     "1. Identities & Governance/Extra/AU vs Security Group.md",
@@ -216,15 +225,6 @@
     "1. Identities & Governance/1.5 RBAC/Unit 7 - EQ RBAC.md",
     "1. Identities & Governance/1.5 RBAC/Unit 6 - Activity Log.md",
     "1. Identities & Governance/1.5 RBAC/Unit 5 - Grant Access.md",
-    "1. Identities & Governance/1.5 RBAC/Unit 4 - List Access.md",
-    "1. Identities & Governance/1.5 RBAC/Unit 3 - Exam Questions.md",
-    "1. Identities & Governance/1.5 RBAC/Unit 2 - What is RBAC.md",
-    "1. Identities & Governance/1.5 RBAC/Unit 1 - Introduction.md",
-    "1. Identities & Governance/1.4 Azure Policy/Unit 7 - EQ Policy.md",
-    "1. Identities & Governance/1.4 Azure Policy/Unit 6 - Policy Evaluation Resources.md",
-    "1. Identities & Governance/Extra/Policy.md",
-    "1. Identities & Governance/Extra/Policy DenyAction.md",
-    "1. Identities & Governance/1.4 Azure Policy/Unit 5 - Policy Definitions.md",
     "1. Identities & Governance/1.4 Azure Policy/Policy Definitions test.html",
     "exam-50-v2.html",
     "6. Exams & Labs/Claude Practice Exam",
