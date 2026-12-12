@@ -7,4 +7,6 @@
 | Best for           | Files, folders, system state                | VMs, applications, multiple servers                     |
 | Infrastructure     | **Less** infrastructure                     | **More** infrastructure                                 |
 
-[[MARS]] is the simpler choice. But MABS provides capabilities that MARS doesn't, particularly around centralised backup management and broader workload protection.
+[[MARS]] is the simpler choice. 
+
+But [[MABS]] provides capabilities that MARS doesn't, particularly around centralised backup management and broader workload protection.
